@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "sync:ai": "npm run build && bash scripts/sync-ai-search.sh"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.8",
