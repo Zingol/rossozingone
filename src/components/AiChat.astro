@@ -253,8 +253,9 @@
       const aiMsg = document.createElement('div');
       aiMsg.className = 'msg-ai';
       aiMsg.innerHTML = (data.choices?.[0]?.message?.content || 'Mi dispiace, non ho trovato informazioni su questo argomento. Contatta Francesco Zingone direttamente.')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
         .replace(/\n/g, '<br>')
-        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+        .replace(/(https?:\/\/[^\s<]+?)([.,;:!?)\]]*)(?=\s|<|$)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>$2');
       messages?.appendChild(aiMsg);
     } catch (e) {
       loading.remove();
