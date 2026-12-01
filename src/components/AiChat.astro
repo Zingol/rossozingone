@@ -198,7 +198,7 @@
 </style>
 
 <script>
-  const API_URL = 'https://28d1afd2-c562-4894-b079-c96841147899.search.ai.cloudflare.com';
+  const API_URL = 'https://d674a624-d2d5-4edb-8961-ed83ae99f143.search.ai.cloudflare.com';
 
   const toggle = document.getElementById('ai-chat-toggle');
   const win = document.getElementById('ai-chat-window');
@@ -246,6 +246,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: [{ role: "user", content: q }] })
       });
+      if (!res.ok) throw new Error(`AI Search HTTP ${res.status}`);
       const data = await res.json();
       loading.remove();
 
