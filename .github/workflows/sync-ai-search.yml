@@ -1,0 +1,31 @@
+# Dopo ogni push su main: ricostruisce il sito e carica le pagine nell'archivio R2
+# "rossozingone-ai-search" usato dal bot "Chiedi a RossoZingone" (AI Search: rossozingone-search).
+# Richiede il secret CLOUDFLARE_API_TOKEN (permesso: Workers R2 Storage - Edit) nel repository GitHub.
+name: Sync contenuti bot AI Search
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: sync-ai-search
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Carica le pagine su R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          bash scripts/sync-ai-search.sh | tee sync.log
+          grep -q "Errori: 0" sync.log
