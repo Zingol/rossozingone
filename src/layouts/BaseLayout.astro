@@ -42,6 +42,8 @@ const {
 const pageTitle = `${title} | ${siteConfig.name}`;
 
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).href;
+// Versione Markdown della pagina (generata da integrations/astro-md-mirror.mjs), esclusa per /legal/
+const markdownUrl = Astro.url.pathname.startsWith('/legal/') ? null : new URL(Astro.url.pathname.replace(/\/?$/, '/') + 'index.md', siteConfig.url).href;
 const ogImageUrl = new URL(ogImage, siteConfig.url).href;
 
 // Normalizza una data "YYYY-MM-DD" in datetime ISO 8601 con fuso Europe/Rome (CEST).
@@ -311,6 +313,7 @@ const schemaOrg = {
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
+  {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
 
   {noindex && <meta name="robots" content="noindex, nofollow" />}
 
