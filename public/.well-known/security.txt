@@ -1,0 +1,4 @@
+Contact: mailto:info@rossozingone.it
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: it, en
+Canonical: https://rossozingone.it/.well-known/security.txt
