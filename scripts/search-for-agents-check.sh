@@ -2,6 +2,7 @@
 # Controllo Search for Agents sui domini (non modifica nulla, fa solo richieste in lettura).
 #   bash scripts/search-for-agents-check.sh pre     -> il sito risponde? rimanda altrove? quante pagine in sitemap?
 #   bash scripts/search-for-agents-check.sh verify  -> /.well-known/search risponde con risultati?
+#   Aggiungendo dei domini dopo la modalità, controlla solo quelli (es. ... pre fractionalchro.it)
 MODE="${1:-pre}"
 DOMAINS="
 fractionalcaio.it fractionalcao.it fractionalcbo.it fractionalcco.it fractionalcdao.it
@@ -13,6 +14,7 @@ aimarketingmanager.it duediligencemarketing.it gestionerecensioni.it
 mandamarketing.it vibemarketing.it realizeagents.it realizeagents.com 
 virtualfractionalmanager.com 
 "
+[ $# -gt 1 ] && DOMAINS="${*:2}"   # domini passati a mano dopo la modalità sostituiscono l'elenco
 UA="Mozilla/5.0 (search-for-agents-check)"
 
 count_pages() { # conta gli URL di pagina nella sitemap (segue sitemap-index)
